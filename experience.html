@@ -914,6 +914,112 @@
       .f-chip, .tl-tool-chip, .foot-pill { font-size: 14.5px !important; }
     }
 
+
+    /* =========================================================================
+       EXECUTIVE LIGHT MOTION SUITE (APPLE / STRIPE STYLE · 60FPS GPU SMOOTH)
+       ========================================================================= */
+    body {
+      background-color: #F4F7FC;
+      background-image:
+        radial-gradient(at 12% 0%, rgba(37, 99, 235, 0.085) 0px, transparent 48%),
+        radial-gradient(at 88% 8%, rgba(124, 58, 237, 0.065) 0px, transparent 44%),
+        radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.06) 0px, transparent 50%),
+        radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      background-attachment: fixed;
+      transition: background-color 0.6s ease;
+    }
+    /* Dynamic Scroll-Driven Ambient Glow Layer (shifts subtly with active project brand color!) */
+    #scroll-ambient {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: radial-gradient(circle at 82% 24%, var(--ambient-tint, rgba(29, 95, 184, 0.09)) 0%, transparent 56%);
+      transition: opacity 0.5s ease;
+    }
+    /* Frosted Glass Sticky Navbar + Top Reading Progress Bar */
+    .topbar {
+      background: rgba(255, 255, 255, 0.82) !important;
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+    }
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 9999;
+      background: linear-gradient(90deg, #1D5FB8 0%, #6D28D9 50%, #D95F14 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+    /* Scroll-Reveal Smooth Entrance */
+    .reveal-el {
+      opacity: 0;
+      transform: translateY(28px) scale(0.988);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      will-change: opacity, transform;
+    }
+    .reveal-el.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    /* Active Section Spotlight Glow as you scroll past each project */
+    .ig-post {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .ig-post.spotlight {
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.11), 0 0 0 1px rgba(29, 95, 184, 0.12);
+    }
+    /* Smooth Image Micro-Zoom & Card Lift on Hover */
+    .ig-slide-img img, .hero-slide-img-box img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ig-slide:hover .ig-slide-img img { transform: scale(1.035); }
+    .hero-slide:hover .hero-slide-img-box img { transform: scale(1.025); }
+    .home-exec-hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(244,248,255,0.96) 100%) !important;
+      position: relative; overflow: hidden;
+    }
+    .home-exec-hero::after {
+      content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(29,95,184,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .about-stat-card, .contact-card, .hybrid-card, .tl-item {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .about-stat-card:hover, .tl-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
+    }
+    .btn-play, .ig-cta-btn, .tl-case-btn, .foot-btn-white {
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.18s ease;
+    }
+    .btn-play:hover, .ig-cta-btn:hover, .tl-case-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 36, 71, 0.20);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-el { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+
+    /* CURSOR-TRACKING SPOTLIGHT GLOW + SUBTLE 3D TILT (DESKTOP POINTER ONLY) */
+    @media (hover: hover) and (pointer: fine) {
+      .home-exec-hero, .about-hero, .contact-hero, .about-stat-card, .tl-item, .hybrid-card, .contact-card, .foot-block {
+        position: relative; overflow: hidden;
+      }
+      .cursor-glow::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+        opacity: 0; transition: opacity 0.3s ease;
+        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(29, 95, 184, 0.10), transparent 60%);
+      }
+      .cursor-glow:hover::before { opacity: 1; }
+      .cursor-tilt {
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+        transform-style: preserve-3d;
+      }
+      .cursor-tilt:hover {
+        border-color: rgba(29, 95, 184, 0.35) !important;
+        box-shadow: 0 18px 36px rgba(15, 36, 71, 0.12) !important;
+      }
+    }
+
     /* MOBILE HAMBURGER & SLIDE-DOWN DRAWER */
     .mob-menu-btn {
       display: none; align-items: center; justify-content: center;
@@ -1080,6 +1186,8 @@
 
 </head>
 <body>
+  <div id="scroll-progress"></div>
+  <div id="scroll-ambient"></div>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="./index.html" class="brand">
@@ -1307,6 +1415,153 @@
         mDraw.classList.remove("open"); mBtn.textContent = "☰"; document.body.style.overflow = "";
       }));
     }
+
+    // =========================================================================
+    // SCROLL-DRIVEN MOTION ENGINE (Progress Bar, Reveal, Ambient Shift, CountUp, Hero Auto-Play)
+    // =========================================================================
+    (function initExecutiveMotion() {
+      // 1. Top Reading Progress Bar
+      const prog = document.getElementById("scroll-progress");
+      function updateProgress() {
+        if (!prog) return;
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        prog.style.width = max > 0 ? Math.min(100, (window.scrollY / max) * 100) + "%" : "0%";
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      // 2. Scroll-Reveal Observer + Dynamic Ambient Color Shift per Project Section
+      const ambient = document.getElementById("scroll-ambient");
+      const revealSel = ".ig-post, .tl-item, .hybrid-card, .about-stat-card, .contact-card, .story-card, .foot-cta-banner, .foot-block, .filter-bar-box";
+
+      function bindScrollEffects() {
+        const els = document.querySelectorAll(revealSel);
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(el => el.classList.add("in-view"));
+          return;
+        }
+        const revObs = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.add("in-view");
+              revObs.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+
+        els.forEach(el => {
+          if (!el.classList.contains("in-view")) {
+            el.classList.add("reveal-el");
+            revObs.observe(el);
+          }
+        });
+
+        // Active Project Spotlight + Subtle Ambient Tint Shift as you scroll down!
+        const posts = document.querySelectorAll(".ig-post");
+        if (posts.length && ambient) {
+          const spotObs = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+              en.target.classList.toggle("spotlight", en.isIntersecting);
+              if (en.isIntersecting) {
+                const c = en.target.style.borderTopColor || "rgb(29, 95, 184)";
+                ambient.style.setProperty("--ambient-tint", c.replace("rgb(", "rgba(").replace(")", ", 0.11)"));
+              }
+            });
+          }, { threshold: 0.35 });
+          posts.forEach(p => spotObs.observe(p));
+        }
+      }
+
+      // Run after initial render + whenever filters re-render the feed
+      setTimeout(bindScrollEffects, 80);
+      const feedNode = document.getElementById("ig-feed");
+      if (feedNode && "MutationObserver" in window) {
+        new MutationObserver(() => setTimeout(bindScrollEffects, 30)).observe(feedNode, { childList: true });
+      }
+
+      // 3. Smooth KPI Count-Up Animation on .about-stat-val & .kpi-val
+      const kpiNodes = document.querySelectorAll(".about-stat-val, .kpi-val");
+      if (kpiNodes.length && "IntersectionObserver" in window) {
+        const kpiObs = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (!en.isIntersecting || en.target.dataset.counted) return;
+            en.target.dataset.counted = "1";
+            const raw = en.target.textContent.trim();
+            const m = raw.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
+            if (!m) return;
+            const prefix = m[1], target = parseFloat(m[2]), suffix = m[3];
+            const isFloat = m[2].includes(".");
+            const start = performance.now(), dur = 950;
+            function step(now) {
+              const p = Math.min(1, (now - start) / dur);
+              const eased = 1 - Math.pow(1 - p, 3);
+              const cur = target * eased;
+              en.target.textContent = prefix + (isFloat ? cur.toFixed(1) : Math.round(cur)) + suffix;
+              if (p < 1) requestAnimationFrame(step);
+              else en.target.textContent = raw;
+            }
+            requestAnimationFrame(step);
+            kpiObs.unobserve(en.target);
+          });
+        }, { threshold: 0.4 });
+        kpiNodes.forEach(n => kpiObs.observe(n));
+      }
+
+
+      // 5. Cursor-Following Spotlight Glow + Subtle 3D Magnetic Tilt (Desktop Mouse)
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        function bindCursorFx() {
+          const glowSel = ".home-exec-hero, .about-hero, .contact-hero, .about-stat-card, .tl-item, .hybrid-card, .contact-card, .foot-block";
+          const tiltSel = ".about-stat-card, .contact-card, .hybrid-card";
+          document.querySelectorAll(glowSel).forEach(el => {
+            if (el.dataset.cgBound) return;
+            el.dataset.cgBound = "1";
+            el.classList.add("cursor-glow");
+            el.addEventListener("mousemove", e => {
+              const r = el.getBoundingClientRect();
+              el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+              el.style.setProperty("--my", (e.clientY - r.top) + "px");
+            }, { passive: true });
+          });
+          document.querySelectorAll(tiltSel).forEach(el => {
+            if (el.dataset.ctBound) return;
+            el.dataset.ctBound = "1";
+            el.classList.add("cursor-tilt");
+            el.addEventListener("mousemove", e => {
+              const r = el.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width - 0.5;
+              const y = (e.clientY - r.top) / r.height - 0.5;
+              el.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-3px)`;
+            }, { passive: true });
+            el.addEventListener("mouseleave", () => { el.style.transform = ""; });
+          });
+        }
+        setTimeout(bindCursorFx, 120);
+        const hGrid = document.getElementById("hybrid-grid");
+        if (hGrid && "MutationObserver" in window) {
+          new MutationObserver(() => setTimeout(bindCursorFx, 40)).observe(hGrid, { childList: true });
+        }
+      }
+
+      // 4. Gentle Auto-Play on Homepage Featured Rolling Banner (pauses on hover/touch!)
+      const heroTr = document.getElementById("hero-track");
+      if (heroTr) {
+        let paused = false;
+        heroTr.addEventListener("mouseenter", () => { paused = true; });
+        heroTr.addEventListener("mouseleave", () => { paused = false; });
+        heroTr.addEventListener("touchstart", () => { paused = true; }, { passive: true });
+        setInterval(() => {
+          if (paused || document.hidden || !heroTr.firstElementChild) return;
+          const slideW = heroTr.firstElementChild.offsetWidth + 16;
+          const total = heroTr.children.length;
+          const curIdx = Math.round(heroTr.scrollLeft / slideW);
+          const nextIdx = (curIdx + 1) % total;
+          heroTr.scrollTo({ left: nextIdx * slideW, behavior: "smooth" });
+        }, 5500);
+      }
+    })();
+
 
     render();
   </script>
