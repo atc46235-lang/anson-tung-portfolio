@@ -691,6 +691,76 @@
       .thumb-logo-overlay img { max-height: 36px !important; max-width: 126px !important; }
     }
 
+
+    /* BORDERLESS TIGHT CLIENT LOGO AT BOTTOM-RIGHT (NEVER BLOCKS TOP HEADERS!) */
+    .client-logo-box {
+      padding: 2px 4px !important; border: none !important; box-shadow: none !important; background: transparent !important;
+    }
+    .thumb-logo-overlay {
+      top: auto !important; left: auto !important; right: 10px !important; bottom: 58px !important;
+      padding: 2px 4px !important; border: none !important; border-radius: 6px !important;
+      background: rgba(255,255,255,.94) !important; box-shadow: 0 3px 10px rgba(15,23,42,.22) !important;
+    }
+    .thumb-logo-overlay img { max-height: 36px !important; max-width: 130px !important; display: block; }
+    .hero-slide-img-box .thumb-logo-overlay {
+      top: auto !important; left: auto !important; right: 14px !important; bottom: 14px !important;
+    }
+    @media (max-width: 720px) {
+      .thumb-logo-overlay { right: 8px !important; bottom: 56px !important; padding: 2px 3px !important; }
+      .thumb-logo-overlay img { max-height: 30px !important; max-width: 112px !important; }
+    }
+
+
+    /* BIGGER CAPTION AT TOP OF THUMBNAIL; ZOOM + COUNTER BOTTOM-LEFT; CLIENT LOGO BOTTOM-RIGHT */
+    .ig-slide-img { padding-bottom: 0 !important; padding-top: 56px !important; }
+    .ig-slide-img.cover { padding-top: 0 !important; }
+    .ig-thumb-cap {
+      top: 0 !important; bottom: auto !important; left: 0; right: 0;
+      padding: 12px 14px 18px !important;
+      background: linear-gradient(180deg, rgba(15,23,42,.94) 0%, rgba(15,23,42,.80) 68%, rgba(15,23,42,0) 100%) !important;
+      font-size: 16px !important; font-weight: 800 !important; line-height: 1.32 !important;
+    }
+    .ig-slide-badge { top: auto !important; bottom: 10px !important; left: 10px !important; right: auto !important; }
+    .ig-slide-zoom { top: auto !important; bottom: 10px !important; left: 72px !important; right: auto !important; }
+    .thumb-logo-overlay { top: auto !important; left: auto !important; right: 10px !important; bottom: 10px !important; }
+    @media (max-width: 720px) {
+      .ig-slide-img { padding-top: 54px !important; }
+      .ig-thumb-cap { font-size: 15px !important; padding: 11px 12px 16px !important; }
+      .ig-slide-zoom { left: 66px !important; }
+      .thumb-logo-overlay { right: 8px !important; bottom: 8px !important; }
+    }
+
+
+    /* MATCH END-CARD WIDTH EXACTLY TO CAROUSEL SLIDES (ZERO SHRINK!) */
+    .ig-end-card { flex: 0 0 460px !important; }
+    .stack-end-card { flex: 0 0 380px !important; }
+    @media (max-width: 720px) {
+      .ig-end-card { flex: 0 0 86% !important; }
+      .stack-end-card { flex: 0 0 86% !important; }
+    }
+
+
+    /* FIX COVER ZOOM STRETCH + MAXIMIZE STACK & CERTIFICATION LOGOS & CARDS */
+    .ig-slide-img.cover .ig-slide-zoom {
+      top: auto !important; bottom: 10px !important; left: 72px !important; right: auto !important; height: auto !important;
+    }
+    .chip { padding: 10px 15px !important; gap: 10px !important; font-size: 14.5px !important; font-weight: 800 !important; border-radius: 13px !important; }
+    .chip .plat-ic { width: 34px !important; height: 34px !important; }
+    .chip .plat-ic svg { width: 34px !important; height: 34px !important; }
+    .cert-row { gap: 16px !important; padding: 16px 18px !important; border-radius: 14px !important; }
+    .cert-row .plat-ic { width: 48px !important; height: 48px !important; }
+    .cert-row .plat-ic svg { width: 48px !important; height: 48px !important; }
+    .cert-name { font-size: 16.5px !important; font-weight: 800 !important; line-height: 1.3 !important; }
+    .cert-org { font-size: 13.5px !important; margin-top: 3px !important; }
+    .cert-link-btn { font-size: 13.5px !important; margin-top: 8px !important; }
+    @media (max-width: 720px) {
+      .ig-slide-img.cover .ig-slide-zoom { left: 66px !important; }
+      .chip { padding: 9px 13px !important; font-size: 14px !important; }
+      .chip .plat-ic, .chip .plat-ic svg { width: 30px !important; height: 30px !important; }
+      .cert-row .plat-ic, .cert-row .plat-ic svg { width: 44px !important; height: 44px !important; }
+      .cert-name { font-size: 15.5px !important; }
+    }
+
     /* MOBILE HAMBURGER & SLIDE-DOWN DRAWER */
     .mob-menu-btn {
       display: none; align-items: center; justify-content: center;
@@ -867,7 +937,7 @@
         <a href="./index.html" class="nav-link " id="nav-home">Home</a>
         <div class="nav-drop" id="cases-drop">
           <button type="button" class="nav-drop-btn" id="cases-drop-btn"><span id="nav-cases">Cases by Industry</span> ▾</button>
-          <div class="nav-drop-menu"><a class="drop-item " href="./cases/hkcfc-mortgage.html"><span>HKCFC (Hong Kong Capital Finance Corp.)</span><span class="drop-ind">FINANCE · MORTGAGE</span></a><a class="drop-item " href="./cases/reliable-partner.html"><span>Reliable Partner Co. Ltd.</span><span class="drop-ind">B2B · GIFTING</span></a><a class="drop-item " href="./cases/reliable-ai-web.html"><span>Reliable Partner · Phase 2</span><span class="drop-ind">B2B · AI SYSTEMS</span></a><a class="drop-item " href="./cases/multibyte.html"><span>Multibyte Info Technology</span><span class="drop-ind">TELECOM · MVNO</span></a><a class="drop-item " href="./cases/esender.html"><span>eSender (Global Telecom)</span><span class="drop-ind">CLOUD TELECOM</span></a><a class="drop-item " href="./cases/dch-living.html"><span>DCH Living (Dah Chong Hong)</span><span class="drop-ind">RETAIL · APPLIANCES</span></a><a class="drop-item " href="./cases/mansion-interior.html"><span>Mansion Interior Design Ltd.</span><span class="drop-ind">LUXURY · INTERIOR</span></a><a class="drop-item " href="./cases/new-town-plaza.html"><span>Shatin New Town Plaza (SHKP)</span><span class="drop-ind">PROPERTY · SHKP MALL</span></a></div>
+          <div class="nav-drop-menu"><a class="drop-item " href="./cases/hkcfc-mortgage.html"><span>HKCFC (Hong Kong Capital Finance Corp.)</span><span class="drop-ind">FINANCE · MORTGAGE</span></a><a class="drop-item " href="./cases/reliable-partner.html"><span>Reliable Partner Co. Ltd.</span><span class="drop-ind">B2B · GIFTING</span></a><a class="drop-item " href="./cases/reliable-ai-web.html"><span>Reliable Partner · Phase 2</span><span class="drop-ind">B2B · AI SYSTEMS</span></a><a class="drop-item " href="./cases/multibyte.html"><span>Multibyte Info Technology</span><span class="drop-ind">TELECOM · MVNO</span></a><a class="drop-item " href="./cases/esender.html"><span>eSender (Global Telecom)</span><span class="drop-ind">CLOUD TELECOM</span></a><a class="drop-item " href="./cases/dch-living.html"><span>DCH Living (Dah Chong Hong)</span><span class="drop-ind">RETAIL · APPLIANCES</span></a><a class="drop-item " href="./cases/mansion-interior.html"><span>Mansion Interior Design Ltd.</span><span class="drop-ind">LUXURY INTERIOR</span></a><a class="drop-item " href="./cases/new-town-plaza.html"><span>Shatin New Town Plaza (SHKP)</span><span class="drop-ind">PROPERTY · SHKP MALL</span></a></div>
         </div>
         <a href="./credentials.html" class="nav-link " id="nav-tools">Tools &amp; Certs</a>
         <a href="./contact.html" class="nav-link active" id="nav-contact">Contact Me</a>
@@ -891,7 +961,7 @@
     <a href="./contact.html" class="mob-nav-item current"><span>Contact Me · About Anson</span><span>→</span></a>
     <a href="./Anson_Tung_Executive_Portfolio_2026.pdf" target="_blank" rel="noopener noreferrer" class="mob-nav-item"><span>19-Slide PDF Deck</span><span>↗</span></a>
     <div class="mob-sec-lbl">Cases by Industry (8 Dedicated Pages)</div>
-    <a class="mob-nav-item " href="./cases/hkcfc-mortgage.html"><span>HKCFC (Hong Kong Capital Finance Corp.)</span><span class="drop-ind">FINANCE · MORTGAGE</span></a><a class="mob-nav-item " href="./cases/reliable-partner.html"><span>Reliable Partner Co. Ltd.</span><span class="drop-ind">B2B · GIFTING</span></a><a class="mob-nav-item " href="./cases/reliable-ai-web.html"><span>Reliable Partner · Phase 2</span><span class="drop-ind">B2B · AI SYSTEMS</span></a><a class="mob-nav-item " href="./cases/multibyte.html"><span>Multibyte Info Technology</span><span class="drop-ind">TELECOM · MVNO</span></a><a class="mob-nav-item " href="./cases/esender.html"><span>eSender (Global Telecom)</span><span class="drop-ind">CLOUD TELECOM</span></a><a class="mob-nav-item " href="./cases/dch-living.html"><span>DCH Living (Dah Chong Hong)</span><span class="drop-ind">RETAIL · APPLIANCES</span></a><a class="mob-nav-item " href="./cases/mansion-interior.html"><span>Mansion Interior Design Ltd.</span><span class="drop-ind">LUXURY · INTERIOR</span></a><a class="mob-nav-item " href="./cases/new-town-plaza.html"><span>Shatin New Town Plaza (SHKP)</span><span class="drop-ind">PROPERTY · SHKP MALL</span></a>
+    <a class="mob-nav-item " href="./cases/hkcfc-mortgage.html"><span>HKCFC (Hong Kong Capital Finance Corp.)</span><span class="drop-ind">FINANCE · MORTGAGE</span></a><a class="mob-nav-item " href="./cases/reliable-partner.html"><span>Reliable Partner Co. Ltd.</span><span class="drop-ind">B2B · GIFTING</span></a><a class="mob-nav-item " href="./cases/reliable-ai-web.html"><span>Reliable Partner · Phase 2</span><span class="drop-ind">B2B · AI SYSTEMS</span></a><a class="mob-nav-item " href="./cases/multibyte.html"><span>Multibyte Info Technology</span><span class="drop-ind">TELECOM · MVNO</span></a><a class="mob-nav-item " href="./cases/esender.html"><span>eSender (Global Telecom)</span><span class="drop-ind">CLOUD TELECOM</span></a><a class="mob-nav-item " href="./cases/dch-living.html"><span>DCH Living (Dah Chong Hong)</span><span class="drop-ind">RETAIL · APPLIANCES</span></a><a class="mob-nav-item " href="./cases/mansion-interior.html"><span>Mansion Interior Design Ltd.</span><span class="drop-ind">LUXURY INTERIOR</span></a><a class="mob-nav-item " href="./cases/new-town-plaza.html"><span>Shatin New Town Plaza (SHKP)</span><span class="drop-ind">PROPERTY · SHKP MALL</span></a>
     <div class="mob-sec-lbl">Direct Contact</div>
     <a href="https://wa.me/85297638613" target="_blank" rel="noopener noreferrer" class="mob-nav-item"><span>WhatsApp +852 9763 8613</span><span>↗</span></a>
     <a href="mailto:ansontung4@gmail.com" class="mob-nav-item"><span>ansontung4@gmail.com</span><span>↗</span></a>
