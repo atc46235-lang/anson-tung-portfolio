@@ -1045,6 +1045,147 @@
       .home-exec-hero h1, .about-hero h1, .contact-hero h1 { animation: none !important; }
     }
 
+
+    /* =========================================================================
+       VISUAL MAXIMIZATION: HERO STAGGER INTRO, CLIENT LOGO MARQUEE, BEFORE/AFTER SLIDER
+       ========================================================================= */
+    @keyframes heroPopIn {
+      0% { opacity: 0; transform: translateY(26px) scale(0.96); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    .home-exec-hero .home-exec-photo, .about-hero .about-photo, .contact-hero .contact-photo {
+      animation: heroPopIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+    }
+    .home-exec-hero .pill, .about-hero .pill, .contact-hero .pill {
+      animation: heroPopIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+    }
+    .home-exec-hero h1, .about-hero h1, .contact-hero h1 {
+      animation: heroPopIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both, titleShimmer 7s linear 1s infinite;
+    }
+    .home-exec-hero p, .about-hero p, .contact-hero p {
+      animation: heroPopIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+    }
+    .home-exec-tags {
+      animation: heroPopIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+    }
+    .home-exec-actions, .about-hero div > div, .contact-hero div > div {
+      animation: heroPopIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.54s both;
+    }
+
+    /* TRUSTED BY / ENTERPRISE TRACK RECORD INFINITE LOGO MARQUEE */
+    .marquee-wrap {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 0;
+      margin: 0 0 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      position: relative;
+    }
+    .marquee-lbl {
+      text-align: center;
+      font-size: 11.5px; font-weight: 900; letter-spacing: .10em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 10px;
+    }
+    .marquee-viewport {
+      overflow: hidden; width: 100%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex; align-items: center; gap: 38px; width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 14px; border-radius: 12px;
+      background: #fff; border: 1px solid var(--border);
+      text-decoration: none; color: var(--navy); font-size: 13.5px; font-weight: 800;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .marquee-item:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .marquee-item img { height: 28px; width: auto; max-width: 110px; object-fit: contain; display: block; }
+
+    /* INTERACTIVE BEFORE / AFTER DRAG COMPARISON SLIDER (CASE PAGES) */
+    .ba-section {
+      background: #fff; border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px 26px; margin: 22px 0; box-shadow: var(--shadow-md);
+    }
+    .ba-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .ba-head h3 { margin: 0; font-size: 21px; font-weight: 900; color: var(--navy); }
+    .ba-stage {
+      position: relative; width: 100%; min-height: 290px; border-radius: 16px; overflow: hidden;
+      user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: ew-resize;
+      border: 1px solid var(--border);
+    }
+    .ba-panel {
+      position: absolute; inset: 0; padding: 26px 28px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .ba-after {
+      background: linear-gradient(135deg, #0F2447 0%, #1D5FB8 100%);
+      color: #fff;
+    }
+    .ba-before {
+      background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+      color: #334155;
+      clip-path: inset(0 50% 0 0);
+      z-index: 2;
+    }
+    .ba-tag {
+      display: inline-flex; width: fit-content; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .ba-before .ba-tag { background: #CBD5E1; color: #1E293B; }
+    .ba-after .ba-tag { background: rgba(255,255,255,0.20); color: #93C5FD; border: 1px solid rgba(255,255,255,0.28); }
+    .ba-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
+    .ba-metric {
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .ba-before .ba-metric { background: rgba(255,255,255,0.78); border: 1px solid #CBD5E1; }
+    .ba-after .ba-metric { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); }
+    .ba-val { font-size: 28px; font-weight: 900; line-height: 1.15; }
+    .ba-before .ba-val { color: #64748B; }
+    .ba-after .ba-val { color: #fff; }
+    .ba-lbl { font-size: 13.5px; font-weight: 700; margin-top: 4px; opacity: 0.88; }
+    .ba-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff;
+      box-shadow: 0 0 14px rgba(15,23,42,0.45); z-index: 5; pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #0F2447;
+      border: 3px solid #1D5FB8; box-shadow: 0 6px 20px rgba(15,23,42,0.30);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 900; z-index: 6; pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .marquee-item { padding: 5px 11px; font-size: 12.5px; }
+      .marquee-item img { height: 22px; }
+      .ba-section { padding: 18px 16px; }
+      .ba-stage { min-height: 360px; }
+      .ba-panel { padding: 18px 16px; }
+      .ba-grid { grid-template-columns: 1fr; gap: 10px; }
+      .ba-metric { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+      .ba-val { font-size: 22px; }
+      .ba-lbl { margin-top: 0; font-size: 13px; text-align: right; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none !important; }
+    }
+
     /* MOBILE HAMBURGER & SLIDE-DOWN DRAWER */
     .mob-menu-btn {
       display: none; align-items: center; justify-content: center;
