@@ -831,6 +831,89 @@
       .early-grid { grid-template-columns: 1fr; }
     }
 
+
+    /* HOMEPAGE TOP PERSONAL EXECUTIVE HERO (OPTION A) */
+    .home-exec-hero {
+      background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--navy);
+      border-radius: 22px; padding: 26px 30px; box-shadow: var(--shadow-md);
+      margin: 16px 0 18px; display: grid; grid-template-columns: 154px 1fr; gap: 26px; align-items: center;
+    }
+    .home-exec-photo {
+      width: 154px; height: 176px; border-radius: 18px; object-fit: cover; object-position: top center;
+      border: 3px solid #E2E8F0; box-shadow: 0 10px 24px rgba(15,23,42,.13); display: block;
+    }
+    .home-exec-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+    .home-exec-tag {
+      display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+      background: #F1F5F9; border: 1px solid var(--border); font-size: 12.5px; font-weight: 800; color: var(--navy);
+    }
+    .sec-kicker-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 4px 2px 8px;
+    }
+    .sec-kicker-title { font-size: 13px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); }
+    @media (max-width: 720px) {
+      .home-exec-hero {
+        grid-template-columns: 1fr; padding: 20px 18px; gap: 14px; text-align: center; justify-items: center;
+      }
+      .home-exec-photo { width: 132px; height: 150px; }
+      .home-exec-tags { justify-content: center; }
+      .home-exec-actions { justify-content: center; }
+    }
+
+
+    /* EXPERIENCE TIMELINE: COMPANY LOGOS + PLATFORM TOOL BADGES */
+    .tl-logos { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 10px 0 12px; }
+    .tl-logo-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 5px 10px; box-shadow: 0 2px 6px rgba(15,23,42,.06);
+    }
+    .tl-logo-pill img { max-height: 30px; max-width: 125px; width: auto; height: auto; object-fit: contain; display: block; }
+    .tl-tools { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .tl-tool-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px;
+      background: #F8FAFC; border: 1px solid var(--border); font-size: 12.5px; font-weight: 700; color: var(--navy);
+    }
+    .tl-tool-chip svg { width: 18px; height: 18px; flex-shrink: 0; display: block; }
+
+
+    /* GLOBAL 130% TYPOGRAPHY SCALE-UP FOR EFFORTLESS DESKTOP & MOBILE READABILITY */
+    body { font-size: 19px !important; line-height: 1.65 !important; }
+    p, li, .story-body, .tl-bullets, .footer-desc, .contact-card p { font-size: 18px !important; line-height: 1.68 !important; }
+    .nav-link, .nav-drop-btn { font-size: 15.5px !important; }
+    .brand { font-size: 18px !important; }
+    .brand-cred { font-size: 12.5px !important; }
+    .pill, .home-exec-tag, .tl-period, .tl-type { font-size: 14px !important; }
+    .f-chip, .seg-btn, .icon-btn, .foot-pill, .rel-case-link, .tl-tool-chip { font-size: 15px !important; }
+    .btn-play, .btn-ghost, .ig-cta-btn, .tl-case-btn, .foot-btn-white, .foot-btn-outline { font-size: 16px !important; }
+    .ig-client-title { font-size: 21px !important; }
+    .ig-client-sub { font-size: 15px !important; }
+    .ig-thumb-cap { font-size: 18.5px !important; line-height: 1.35 !important; }
+    .tl-role, .nf-row-title { font-size: 25px !important; }
+    .tl-company { font-size: 18px !important; }
+    .about-stat-val { font-size: 30px !important; }
+    .about-stat-lbl { font-size: 15px !important; }
+    .early-card b { font-size: 17px !important; }
+    .early-card span { font-size: 15px !important; }
+    .chip { font-size: 16.5px !important; }
+    .cert-name { font-size: 19px !important; }
+    .cert-org, .cert-link-btn { font-size: 15.5px !important; }
+    .hero-slide-info h1, .home-exec-hero h1, .about-hero h1, .contact-hero h1 { font-size: 36px !important; }
+    .hero-slide-info p { font-size: 17.5px !important; }
+    .deck-cap { font-size: 19px !important; }
+    .g-cap { font-size: 15.5px !important; }
+    .footer-bottom { font-size: 14.5px !important; }
+    @media (max-width: 720px) {
+      body { font-size: 17.5px !important; }
+      p, li, .story-body, .tl-bullets, .contact-card p { font-size: 16.5px !important; }
+      .hero-slide-info h1, .home-exec-hero h1, .about-hero h1, .contact-hero h1 { font-size: 28px !important; }
+      .ig-client-title { font-size: 19px !important; }
+      .ig-thumb-cap { font-size: 17px !important; }
+      .tl-role, .nf-row-title { font-size: 22px !important; }
+      .f-chip, .tl-tool-chip, .foot-pill { font-size: 14.5px !important; }
+    }
+
     /* MOBILE HAMBURGER & SLIDE-DOWN DRAWER */
     .mob-menu-btn {
       display: none; align-items: center; justify-content: center;
@@ -1007,9 +1090,9 @@
         <a href="./index.html" class="nav-link " id="nav-home">Home</a>
         <div class="nav-drop" id="cases-drop">
           <button type="button" class="nav-drop-btn" id="cases-drop-btn"><span id="nav-cases">Cases by Industry</span> ▾</button>
-          <div class="nav-drop-menu"><a class="drop-item " href="./cases/hkcfc-mortgage.html"><span>HKCFC (Hong Kong Capital Finance Corp.)</span><span class="drop-ind">FINANCE · MORTGAGE</span></a><a class="drop-item " href="./cases/reliable-partner.html"><span>Reliable Partner Co. Ltd.</span><span class="drop-ind">B2B · GIFTING</span></a><a class="drop-item " href="./cases/reliable-ai-web.html"><span>Reliable Partner · Phase 2</span><span class="drop-ind">B2B · AI SYSTEMS</span></a><a class="drop-item " href="./cases/multibyte.html"><span>Multibyte Info Technology</span><span class="drop-ind">TELECOM · MVNO</span></a><a class="drop-item " href="./cases/esender.html"><span>eSender (Global Telecom)</span><span class="drop-ind">CLOUD TELECOM</span></a><a class="drop-item " href="./cases/dch-living.html"><span>DCH Living (Dah Chong Hong)</span><span class="drop-ind">RETAIL · APPLIANCES</span></a><a class="drop-item " href="./cases/mansion-interior.html"><span>Mansion Interior Design Ltd.</span><span class="drop-ind">LUXURY INTERIOR</span></a><a class="drop-item " href="./cases/new-town-plaza.html"><span>Guru Online × Shatin New Town Plaza (SHKP)</span><span class="drop-ind">PROPERTY · SHKP MALL</span></a><a class="drop-item " href="./cases/guru-online-agency.html"><span>Guru Online (Adbeyond Group)</span><span class="drop-ind">DIGITAL AGENCY · 10 YRS</span></a></div>
+          <div class="nav-drop-menu"><a class="drop-item " href="./cases/hkcfc-mortgage.html"><span>HKCFC (Hong Kong Capital Finance Corp.)</span><span class="drop-ind">FINANCE · MORTGAGE</span></a><a class="drop-item " href="./cases/reliable-partner.html"><span>Reliable Partner Co. Ltd.</span><span class="drop-ind">B2B · GIFTING</span></a><a class="drop-item " href="./cases/reliable-ai-web.html"><span>Reliable Partner · Phase 2</span><span class="drop-ind">B2B · AI SYSTEMS</span></a><a class="drop-item " href="./cases/multibyte.html"><span>Multibyte Info Technology</span><span class="drop-ind">TELECOM · MVNO</span></a><a class="drop-item " href="./cases/esender.html"><span>eSender (Global Telecom)</span><span class="drop-ind">CLOUD TELECOM</span></a><a class="drop-item " href="./cases/dch-living.html"><span>DCH Living (Dah Chong Hong)</span><span class="drop-ind">RETAIL · APPLIANCES</span></a><a class="drop-item " href="./cases/mansion-interior.html"><span>Mansion Interior Design Ltd.</span><span class="drop-ind">LUXURY INTERIOR</span></a><a class="drop-item " href="./cases/new-town-plaza.html"><span>Guru Online × Shatin New Town Plaza (SHKP)</span><span class="drop-ind">PROPERTY · SHKP MALL</span></a><a class="drop-item " href="./cases/guru-online-agency.html"><span>Guru Online (Adbeyond Group)</span><span class="drop-ind">DIGITAL AGENCY · 8+ YRS</span></a></div>
         </div>
-        <a href="./about.html" class="nav-link " id="nav-about">Experience</a>
+        <a href="./experience.html" class="nav-link " id="nav-about">Experience</a>
         <a href="./credentials.html" class="nav-link " id="nav-tools">Tools &amp; Certs</a>
         <a href="./contact.html" class="nav-link active" id="nav-contact">Contact Me</a>
         <a href="./Anson_Tung_Executive_Portfolio_2026.pdf" target="_blank" rel="noopener noreferrer" class="nav-link" id="nav-pdf">19-Slide PDF ↗</a>
@@ -1028,12 +1111,12 @@
   <div class="mob-drawer" id="mob-drawer">
     <div class="mob-sec-lbl">Navigation</div>
     <a href="./index.html" class="mob-nav-item "><span>Home · Portfolio Index</span><span>→</span></a>
-    <a href="./about.html" class="mob-nav-item "><span>Experience · Career Timeline</span><span>→</span></a>
+    <a href="./experience.html" class="mob-nav-item "><span>Experience · Career Timeline</span><span>→</span></a>
     <a href="./credentials.html" class="mob-nav-item "><span>Tools &amp; 2026 Certifications</span><span>→</span></a>
     <a href="./contact.html" class="mob-nav-item current"><span>Contact Me · About Anson</span><span>→</span></a>
     <a href="./Anson_Tung_Executive_Portfolio_2026.pdf" target="_blank" rel="noopener noreferrer" class="mob-nav-item"><span>19-Slide PDF Deck</span><span>↗</span></a>
     <div class="mob-sec-lbl">Cases by Industry (9 Dedicated Pages)</div>
-    <a class="mob-nav-item " href="./cases/hkcfc-mortgage.html"><span>HKCFC (Hong Kong Capital Finance Corp.)</span><span class="drop-ind">FINANCE · MORTGAGE</span></a><a class="mob-nav-item " href="./cases/reliable-partner.html"><span>Reliable Partner Co. Ltd.</span><span class="drop-ind">B2B · GIFTING</span></a><a class="mob-nav-item " href="./cases/reliable-ai-web.html"><span>Reliable Partner · Phase 2</span><span class="drop-ind">B2B · AI SYSTEMS</span></a><a class="mob-nav-item " href="./cases/multibyte.html"><span>Multibyte Info Technology</span><span class="drop-ind">TELECOM · MVNO</span></a><a class="mob-nav-item " href="./cases/esender.html"><span>eSender (Global Telecom)</span><span class="drop-ind">CLOUD TELECOM</span></a><a class="mob-nav-item " href="./cases/dch-living.html"><span>DCH Living (Dah Chong Hong)</span><span class="drop-ind">RETAIL · APPLIANCES</span></a><a class="mob-nav-item " href="./cases/mansion-interior.html"><span>Mansion Interior Design Ltd.</span><span class="drop-ind">LUXURY INTERIOR</span></a><a class="mob-nav-item " href="./cases/new-town-plaza.html"><span>Guru Online × Shatin New Town Plaza (SHKP)</span><span class="drop-ind">PROPERTY · SHKP MALL</span></a><a class="mob-nav-item " href="./cases/guru-online-agency.html"><span>Guru Online (Adbeyond Group)</span><span class="drop-ind">DIGITAL AGENCY · 10 YRS</span></a>
+    <a class="mob-nav-item " href="./cases/hkcfc-mortgage.html"><span>HKCFC (Hong Kong Capital Finance Corp.)</span><span class="drop-ind">FINANCE · MORTGAGE</span></a><a class="mob-nav-item " href="./cases/reliable-partner.html"><span>Reliable Partner Co. Ltd.</span><span class="drop-ind">B2B · GIFTING</span></a><a class="mob-nav-item " href="./cases/reliable-ai-web.html"><span>Reliable Partner · Phase 2</span><span class="drop-ind">B2B · AI SYSTEMS</span></a><a class="mob-nav-item " href="./cases/multibyte.html"><span>Multibyte Info Technology</span><span class="drop-ind">TELECOM · MVNO</span></a><a class="mob-nav-item " href="./cases/esender.html"><span>eSender (Global Telecom)</span><span class="drop-ind">CLOUD TELECOM</span></a><a class="mob-nav-item " href="./cases/dch-living.html"><span>DCH Living (Dah Chong Hong)</span><span class="drop-ind">RETAIL · APPLIANCES</span></a><a class="mob-nav-item " href="./cases/mansion-interior.html"><span>Mansion Interior Design Ltd.</span><span class="drop-ind">LUXURY INTERIOR</span></a><a class="mob-nav-item " href="./cases/new-town-plaza.html"><span>Guru Online × Shatin New Town Plaza (SHKP)</span><span class="drop-ind">PROPERTY · SHKP MALL</span></a><a class="mob-nav-item " href="./cases/guru-online-agency.html"><span>Guru Online (Adbeyond Group)</span><span class="drop-ind">DIGITAL AGENCY · 8+ YRS</span></a>
     <div class="mob-sec-lbl">Direct Contact</div>
     <a href="https://wa.me/85297638613" target="_blank" rel="noopener noreferrer" class="mob-nav-item"><span>WhatsApp +852 9763 8613</span><span>↗</span></a>
     <a href="mailto:ansontung4@gmail.com" class="mob-nav-item"><span>ansontung4@gmail.com</span><span>↗</span></a>
@@ -1086,7 +1169,7 @@
           <h5 id="foot-h-nav">Quick Navigation</h5>
           <div class="foot-pill-grid">
             <a class="foot-pill" href="./index.html">Home</a>
-            <a class="foot-pill" href="./about.html">Experience</a>
+            <a class="foot-pill" href="./experience.html">Experience</a>
             <a class="foot-pill" href="./credentials.html">Tools &amp; Certs</a>
             <a class="foot-pill" href="./contact.html">Contact Me</a>
             <a class="foot-pill" href="https://www.linkedin.com/in/ansontung/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
