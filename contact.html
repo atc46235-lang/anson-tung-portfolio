@@ -1098,7 +1098,6 @@
         <a href="./Anson_Tung_Executive_Portfolio_2026.pdf" target="_blank" rel="noopener noreferrer" class="nav-link" id="nav-pdf">19-Slide PDF ↗</a>
       </nav>
       <div class="nav-controls">
-        <a href="./contact.html" class="icon-btn desktop-wa" id="nav-contact-cta">Contact</a>
         <div class="seg-toggle">
           <button class="seg-btn active" data-lang="en" type="button">EN</button>
           <button class="seg-btn" data-lang="zh" type="button">繁中</button>
@@ -1195,7 +1194,7 @@
       if ($("nav-about")) $("nav-about").textContent = lang === "sc" ? "职涯历程" : (lang === "zh" ? "職涯歷程" : "Experience");
       $("nav-tools").textContent = lang === "sc" ? "工具与认证" : (lang === "zh" ? "工具與認證" : "Tools & Certs");
       $("nav-contact").textContent = lang === "sc" ? "联络我" : (lang === "zh" ? "聯絡我" : "Contact Me");
-      $("nav-contact-cta").textContent = lang === "sc" ? "联络我" : (lang === "zh" ? "聯絡我" : "Contact");
+      if ($("nav-contact-cta")) $("nav-contact-cta").textContent = lang === "sc" ? "联络我" : (lang === "zh" ? "聯絡我" : "Contact");
       $("nav-pdf").textContent = lang === "sc" ? "19 页 PDF ↗" : (lang === "zh" ? "19 頁 PDF ↗" : "19-Slide PDF ↗");
       $("ct-badge").textContent = lang === "sc" ? "香港 · 成效营销及 AI 增长主管" : (lang === "zh" ? "香港 · 成效營銷及 AI 增長主管" : "HONG KONG · PERFORMANCE MARKETING & AI GROWTH LEAD");
       $("ct-name").textContent = lang === "sc" ? "Anson Tung" : (lang === "zh" ? "Anson Tung" : "Anson Tung");
